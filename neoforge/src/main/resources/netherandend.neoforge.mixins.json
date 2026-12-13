@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [
-    "GameRendererMixin"
+    "AbstractPiglinMixin",
+    "GameRendererMixin",
+    "HoglinMixin"
   ],
   "server": [],
   "injectors": {

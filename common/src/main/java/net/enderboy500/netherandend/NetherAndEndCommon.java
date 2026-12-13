@@ -8,7 +8,11 @@ import net.enderboy500.netherandend.util.NetherAndEndUtils;
 
 public class NetherAndEndCommon {
     public static void init() {
-        // FIXED: Cracked Nether Bricks Recipe Not Working
+        // FIXED: Hoglin Loot Table
+        // FIXED: Burnt Strider Meat not having a recipe and advancement
+        // DONE: Make Crumbling Basalt act like Magma Blocks in Sulfur Cubes
+        // DONE: Make Chorus Blocks act like Planks in Sulfur Cubes
+        // FIXED: Game failing to launch due to an Access Widener Error
 
         NetherAndEndItems.loadItems();
         NetherAndEndBlocks.loadBlocks();

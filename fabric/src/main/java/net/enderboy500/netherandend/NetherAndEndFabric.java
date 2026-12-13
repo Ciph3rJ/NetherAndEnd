@@ -2,6 +2,7 @@ package net.enderboy500.netherandend;
 
 import net.enderboy500.netherandend.compat.NEFDRFCompat;
 import net.enderboy500.netherandend.content.*;
+import net.enderboy500.netherandend.options.NetherAndEndOptions;
 import net.enderboy500.netherandend.services.Services;
 import net.enderboy500.netherandend.util.dispenser.ShulkerPearlDispenseBehavior;
 import net.enderboy500.netherandend.util.dispenser.WitheredBoneMealDispenseBehavior;
@@ -11,7 +12,10 @@ import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.Registry;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -27,13 +31,21 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
 import net.minecraft.world.level.gamerules.GameRules;
 
 public class NetherAndEndFabric implements ModInitializer {
+    public static NetherAndEndOptions options;
     public static final GameRule<Boolean> DISABLE_ELYTRA = GameRules.registerBoolean("disable_elytras", GameRuleCategory.PLAYER, false);
 
     public static final Identifier EAT_WARPED_CAKE_SLICE = makeCustomStat("eat_warped_cake_slice", StatFormatter.DEFAULT);
 
+    public static final SimpleParticleType PERDANUS = ParticleTypes.register("perdurans", false);
+    public static final SimpleParticleType STERBEN = ParticleTypes.register("sterben", false);
+    public static final SimpleParticleType INVERTED_EYE = ParticleTypes.register("inverted_eye", false);
+
     @Override
     public void onInitialize() {
         Constants.LOG.info("Initializing Nether & End");
+
+        options = new NetherAndEndOptions(Minecraft.getInstance().gameDirectory);
+        options.load();
 
         NetherAndEndCommon.init();
         BlockEntityTypes.SHELF.addValidBlock(NetherAndEndBlocks.CHORUS_SHELF.block().get());

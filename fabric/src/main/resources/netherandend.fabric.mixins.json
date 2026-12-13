@@ -5,8 +5,11 @@
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractPiglinMixin",
     "ItemMixin",
-    "MappedRegistryMixin"
+    "MappedRegistryMixin",
+    "HoglinMixin",
+    "PlayerMixinFabric"
   ],
   "client": [
     "GameRendererMixin"

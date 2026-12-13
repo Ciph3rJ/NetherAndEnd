@@ -12,6 +12,7 @@
         "homepage": "https://modrinth.com/mod/netherandend",
         "issues": "https://github.com/EnderBoy500/Issues/issues"
     },
+    "accessWidener": "netherandend.accesswidener",
     "license": "${license}",
     "icon": "icon.png",
     "environment": "*",

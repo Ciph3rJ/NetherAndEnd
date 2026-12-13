@@ -11,8 +11,6 @@
     "FenceBlockMixin",
     "FireChargeItemMixin",
     "LivingEntityMixin",
-    "PlayerEntityMixin",
-    "PlayerMixin",
     "WallBlockMixin"
   ],
   "client": [],
