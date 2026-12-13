@@ -24,9 +24,6 @@
         ],
         "fabric-datagen": [
             "net.enderboy500.netherandend.data.NetherAndEndFabricDataGenerator"
-        ],
-        "modmenu": [
-            "net.enderboy500.netherandend.compat.ModMenuIntegration"
         ]
     },
     "mixins": [

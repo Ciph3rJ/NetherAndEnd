@@ -58,9 +58,9 @@ public class NetherAndEndNeoForge {
         eventBus.addListener(NeoForgeEvents::onBlockEntityTypeAddBlocks);
         eventBus.addListener(this::registerParticles);
 
-        container.registerConfig(ModConfig.Type.CLIENT, NetherAndEndConfig.SPEC);
-        FMLConfig.updateConfig(FMLConfig.ConfigValue.DISABLE_CONFIG_WATCHER, true);
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+//        container.registerConfig(ModConfig.Type.CLIENT, NetherAndEndConfig.SPEC);
+//        FMLConfig.updateConfig(FMLConfig.ConfigValue.DISABLE_CONFIG_WATCHER, true);
+//        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
         Constants.LOG.info("Finished Initializing Nether & End");
     }

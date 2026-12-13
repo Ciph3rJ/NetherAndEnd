@@ -8,6 +8,7 @@
   "item.netherandend.chorus_pie": "Choruschueche",
   "item.netherandend.warped_stew": "Wirrsuppe",
   "item.netherandend.warped_cake_slice": "Wirrchuechestück",
+  "item.netherandend.crimson_stew": "Karmesinsuppe",
   "item.netherandend.crimson_pie": "Karmesinchueche",
   "item.netherandend.hoglin_skin": "Hoglin-Huut",
   "item.netherandend.hoglin_bundle": "Hoglin-Bündel",
@@ -144,6 +145,8 @@
   "effect.netherandend.instant_warping": "Sofort Verzoge",
   "effect.netherandend.instant_curing": "Sofort Heiligä",
   "effect.netherandend.inverted_vision": "Umgekehrte Vision",
+  "effect.netherandend.perdurans": "Dauerhaft",
+  "effect.netherandend.sterben": "Sterben",
 
   "advancement.netherandend.nether_and_end.title": "Nether und End",
   "advancement.netherandend.double_wart.title": "Double Warze",
@@ -179,6 +182,14 @@
 
   "tooltip.netherandend.explanation.instructions": "§6Hald §e[Shift]§6 für meh Informatione.",
   "tooltip.netherandend.explanation.shulker_falchion": "Nach dem Angriff auf eine Mob, drucksch mit dr §eRight-click§7, dass en Shulker Projektil abgfohre chunnt, wo sich dra feschtkrallt.",
+
+  "options.netherandend.customize.title": "Apassig von Nether und End",
+  "options.netherandend.customize": "Apassig von Nether und End",
+  "options.netherandend.customize.narration": "Apassig von Nether und End",
+  "options.netherandend.icon_designs": "Symbolentwürfe",
+  "option.netherandend.icon_designs.none": "Keine",
+  "option.netherandend.icon_designs.warped": "Wirr",
+  "option.netherandend.icon_designs.crimson": "Karmesin",
 
   "resourcePack.netherandend.glowing_ores.name": "Nether und End Lücht-Erz",
   "resourcePack.netherandend.ore_borders.name": "Nether und End Erz Grenzen",

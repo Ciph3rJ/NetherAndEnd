@@ -7,8 +7,7 @@
     "AbstractPiglinMixin",
     "ItemMixin",
     "HoglinMixin",
-    "PlayerMixinFabric",
-    "client.SkinCustomizationScreenMixin"
+    "PlayerMixinFabric"
   ],
   "client": [
     "GameRendererMixin"

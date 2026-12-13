@@ -31,6 +31,10 @@ public class NetherAndEndItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addElement(NetherAndEndItems.COOKED_STRIDER_MEAT.id())
         ;
 
+        getOrCreateRawBuilder(NetherAndEndTags.REPAIRS_SHULKER_FALCHION)
+                .addElement(NetherAndEndItems.SHULKER_PEARL.id())
+        ;
+
         getOrCreateRawBuilder(ItemTags.FIRE_ASPECT_ENCHANTABLE)
                 .addElement(NetherAndEndItems.SHULKER_FALCHION.id())
         ;

@@ -1,6 +1,5 @@
 package net.enderboy500.netherandend.data;
 
-import net.enderboy500.netherandend.data.generator.NetherAndEndRecipeGenerator;
 import net.enderboy500.netherandend.data.provider.*;
 import net.enderboy500.netherandend.world.feature.NetherAndEndConfiguredFeatures;
 import net.enderboy500.netherandend.world.feature.NetherAndEndPlacedFeatures;
@@ -18,8 +17,8 @@ public class NetherAndEndFabricDataGenerator implements DataGeneratorEntrypoint 
 //        pack.addProvider(NetherAndEndAdvancementProvider::new);
 /*        pack.addProvider(NetherAndEndDynamicRegistryProvider::new);
         pack.addProvider(NetherAndEndBlockLootTableProvider::new);
-        pack.addProvider(NetherAndEndBlockTagProvider::new);
-        pack.addProvider(NetherAndEndItemTagProvider::new);*/
+        pack.addProvider(NetherAndEndBlockTagProvider::new);*/
+//        pack.addProvider(NetherAndEndItemTagProvider::new);
 //        pack.addProvider(NetherAndEndModelProvider::new);
     }
 

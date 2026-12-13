@@ -130,7 +130,10 @@ public class WitheredBoneMealDispenseBehavior extends DefaultDispenseItemBehavio
         if (block instanceof BambooSaplingBlock)   return replaceWith(level, stack, pos, Blocks.AIR);
         if (block instanceof GlowLichenBlock)      return replaceWith(level, stack, pos, Blocks.AIR);
         if (block instanceof VineBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
-        if (block instanceof BushBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
+        if (block instanceof BushBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof FireflyBushBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof SaplingBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof MangrovePropaguleBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
         if (state.is(Blocks.SHORT_GRASS))          return replaceWith(level, stack, pos, Blocks.AIR);
         return false;
     }

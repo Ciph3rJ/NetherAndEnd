@@ -4,7 +4,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.InstantaneousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -14,14 +16,9 @@ public class InstantCuringEffect extends InstantaneousMobEffect {
     }
 
     @Override
-    public boolean isInstantaneous() {
-        return false;
-    }
-
-    @Override
-    public void onEffectStarted(LivingEntity entity, int amplifier) {
-        removeHarmfulEffects(entity);
-        super.onEffectStarted(entity, amplifier);
+    public void applyInstantaneousEffect(ServerLevel level, @Nullable Entity source, @Nullable Entity owner, LivingEntity mob, int amplification, double scale) {
+        if (owner instanceof LivingEntity livingEntity) removeHarmfulEffects(livingEntity);
+        super.applyInstantaneousEffect(level, source, owner, mob, amplification, scale);
     }
 
     public void removeHarmfulEffects(LivingEntity entity) {
@@ -31,15 +28,5 @@ public class InstantCuringEffect extends InstantaneousMobEffect {
                 entity.removeEffect(effectInstance.getEffect());
             }
         }
-    }
-
-    @Override
-    public boolean applyEffectTick(ServerLevel world, LivingEntity entity, int amplifier) {
-        return super.applyEffectTick(world, entity, amplifier);
-    }
-
-    @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return true;
     }
 }
