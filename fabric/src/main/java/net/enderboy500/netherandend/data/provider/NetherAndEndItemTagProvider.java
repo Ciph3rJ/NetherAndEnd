@@ -2,7 +2,7 @@ package net.enderboy500.netherandend.data.provider;
 
 import net.enderboy500.netherandend.content.NetherAndEndBlocks;
 import net.enderboy500.netherandend.content.NetherAndEndItems;
-import net.enderboy500.netherandend.util.NetherAndEndTags;
+import net.enderboy500.netherandend.event.NetherAndEndTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;

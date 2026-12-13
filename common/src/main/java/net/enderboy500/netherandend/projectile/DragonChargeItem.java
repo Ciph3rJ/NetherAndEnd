@@ -1,5 +1,6 @@
 package net.enderboy500.netherandend.projectile;
 
+import net.enderboy500.netherandend.NetherAndEndCommon;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.util.RandomSource;
@@ -11,18 +12,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.Vec3;
 
 public class DragonChargeItem extends Item implements ProjectileItem {
     public DragonChargeItem(Properties settings) {
-        super(settings);
+        super(settings.dispensed(NetherAndEndCommon.DRAGON_CHARGE));
     }
 
     @Override
     public InteractionResult use(Level world, Player user, InteractionHand hand) {
-        Item item = this;
-
         ItemStack stack = user.getItemInHand(hand);
         if (!world.isClientSide()) {
             world.levelEvent(null, 1018, user.blockPosition(), 0);
@@ -34,16 +32,6 @@ public class DragonChargeItem extends Item implements ProjectileItem {
             user.getCooldowns().addCooldown(this.getDefaultInstance(), 60);
         }
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public DispenseConfig createDispenseConfig() {
-        return DispenseConfig.builder()
-                .positionFunction((pointer, facing) -> DispenserBlock.getDispensePosition(pointer, 1.0, Vec3.ZERO))
-                .uncertainty(6.6666665F)
-                .power(1.0F)
-                .overrideDispenseEvent(1018)
-                .build();
     }
 
     @Override

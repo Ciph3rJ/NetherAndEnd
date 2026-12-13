@@ -2,7 +2,7 @@ package net.enderboy500.netherandend.mixin.client;
 
 import net.enderboy500.netherandend.Constants;
 import net.enderboy500.netherandend.NetherAndEndNeoForge;
-import net.enderboy500.netherandend.util.NetherAndEndUtils;
+import net.enderboy500.netherandend.event.NetherAndEndUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.AbstractWidget;

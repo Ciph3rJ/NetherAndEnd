@@ -1,18 +1,18 @@
-package net.enderboy500.netherandend.util.dispenser;
+package net.enderboy500.netherandend.event.dispenser;
 
+import com.mojang.serialization.MapCodec;
 import net.enderboy500.netherandend.mixin.accessor.CoralBlockAccessor;
 import net.enderboy500.netherandend.mixin.accessor.CoralFanBlockAccessor;
 import net.enderboy500.netherandend.mixin.accessor.CoralPlantBlockAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -24,22 +24,28 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 import java.util.Random;
 
-public class WitheredBoneMealDispenseBehavior extends DefaultDispenseItemBehavior {
+public class WitheredBoneMealDispenseBehavior implements DispenseBehavior {
+    public static final WitheredBoneMealDispenseBehavior INSTANCE = new WitheredBoneMealDispenseBehavior();
+    public static final MapCodec<WitheredBoneMealDispenseBehavior> CODEC = MapCodec.unit(INSTANCE);
     private static final ThreadLocal<RandomSource> random = ThreadLocal.withInitial(RandomSource::create);
 
-    public WitheredBoneMealDispenseBehavior(Item item) {
-    }
+    public WitheredBoneMealDispenseBehavior() {}
 
     @Override
-    protected ItemStack execute(BlockSource source, ItemStack dispensed) {
+    public DispenseResult execute(BlockSource source, ItemStack dispensed) {
         Level level = source.level();
         BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
         BlockState state = level.getBlockState(pos);
         if (tryUseOnGround(dispensed, level, pos, state, true)) {
             checkAndWither(dispensed, level, pos, state);
-            return dispensed;
+            return DispenseResult.success(dispensed);
         }
-        return dispensed;
+        return DispenseResult.failure();
+    }
+
+    @Override
+    public MapCodec<? extends DispenseBehavior> codec() {
+        return CODEC;
     }
 
     public static void addWitheringParticles(LevelAccessor levelAccessor, BlockPos blockPos, int i) {
@@ -49,11 +55,11 @@ public class WitheredBoneMealDispenseBehavior extends DefaultDispenseItemBehavio
             BonemealableBlock bonemealableBlock = (BonemealableBlock)var5;
             BlockPos blockPos2 = bonemealableBlock.getParticlePos(blockPos);
             switch (bonemealableBlock.getType()) {
-                case NEIGHBOR_SPREADER -> ParticleUtils.spawnParticles(levelAccessor, blockPos2, i * 3, (double)3.0F, (double)1.0F, false, new DustParticleOptions(0,2));
+                case NEIGHBOR_SPREADER -> ParticleUtils.spawnParticles(levelAccessor, blockPos2, i * 3, 3.0F, 1.0F, false, new DustParticleOptions(0,2));
                 case GROWER -> ParticleUtils.spawnParticleInBlock(levelAccessor, blockPos2, i, new DustParticleOptions(0,2));
             }
         } else if (blockState.is(Blocks.WATER)) {
-            ParticleUtils.spawnParticles(levelAccessor, blockPos, i * 3, (double)3.0F, (double)1.0F, false, ParticleTypes.ASH);
+            ParticleUtils.spawnParticles(levelAccessor, blockPos, i * 3, 3.0F, 1.0F, false, ParticleTypes.ASH);
         }
     }
 
@@ -130,7 +136,10 @@ public class WitheredBoneMealDispenseBehavior extends DefaultDispenseItemBehavio
         if (block instanceof BambooSaplingBlock)   return replaceWith(level, stack, pos, Blocks.AIR);
         if (block instanceof GlowLichenBlock)      return replaceWith(level, stack, pos, Blocks.AIR);
         if (block instanceof VineBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
-        if (block instanceof BushBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
+        if (block instanceof MangrovePropaguleBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
+        if (block instanceof BushBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof FireflyBushBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof SaplingBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
         if (state.is(Blocks.SHORT_GRASS))          return replaceWith(level, stack, pos, Blocks.AIR);
         return false;
     }

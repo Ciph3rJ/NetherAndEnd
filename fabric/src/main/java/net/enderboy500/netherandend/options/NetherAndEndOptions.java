@@ -8,7 +8,7 @@ import com.google.gson.JsonElement;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import net.enderboy500.netherandend.Constants;
-import net.enderboy500.netherandend.util.enums.IconDesigns;
+import net.enderboy500.netherandend.event.enums.IconDesigns;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;

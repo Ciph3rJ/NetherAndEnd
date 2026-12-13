@@ -1,7 +1,7 @@
 package net.enderboy500.netherandend.config;
 
 
-import net.enderboy500.netherandend.util.enums.IconDesigns;
+import net.enderboy500.netherandend.event.enums.IconDesigns;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 

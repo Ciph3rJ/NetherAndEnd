@@ -16,7 +16,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -47,7 +47,7 @@ public class BrickFenceGateBlock extends HorizontalDirectionalBlock {
     private static final Map<Direction.Axis, VoxelShape> IN_WALL_CULLING_SHAPES = Maps.newEnumMap(Util.mapValues(REGULAR_CULLING_SHAPES, (shape) -> shape.move(0, -0.1875, 0).optimize()));
 
     public BrickFenceGateBlock(Properties properties) {
-        super(properties.sound(SoundType.NETHER_BRICKS));
+        super(properties.sound(BlockSoundSets.NETHER_BRICKS));
         this.registerDefaultState((((this.stateDefinition.any()).setValue(OPEN, false)).setValue(POWERED, false)).setValue(IN_WALL, false));
     }
 
@@ -132,7 +132,7 @@ public class BrickFenceGateBlock extends HorizontalDirectionalBlock {
         }
 
         boolean bl = state.getValue(OPEN);
-        world.playSound(player, pos, bl ? SoundEvents.NETHER_BRICKS_STEP : SoundEvents.NETHER_BRICKS_STEP, SoundSource.BLOCKS, 1.0F, world.getRandom().nextFloat() * 0.1F + 0.9F);
+        world.playSound(player, pos, SoundEvents.NETHER_BRICKS.stepSound().get(), SoundSource.BLOCKS, 1.0F, world.getRandom().nextFloat() * 0.1F + 0.9F);
         world.gameEvent(player, bl ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
         return InteractionResult.SUCCESS;
     }
@@ -142,7 +142,7 @@ public class BrickFenceGateBlock extends HorizontalDirectionalBlock {
         if (explosion.canTriggerBlocks() && !(Boolean)state.getValue(POWERED)) {
             boolean bl = state.getValue(OPEN);
             level.setBlockAndUpdate(pos, state.setValue(OPEN, !bl));
-            level.playSound(null, pos, bl ? SoundEvents.NETHER_BRICKS_STEP :SoundEvents.NETHER_BRICKS_STEP, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
+            level.playSound(null, pos, SoundEvents.NETHER_BRICKS.stepSound().get(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
             level.gameEvent(bl ? GameEvent.BLOCK_CLOSE : GameEvent.BLOCK_OPEN, pos, GameEvent.Context.of(state));
         }
 
@@ -160,7 +160,7 @@ public class BrickFenceGateBlock extends HorizontalDirectionalBlock {
             if (state.getValue(POWERED) != bl) {
                 level.setBlock(pos, (state.setValue(POWERED, bl)).setValue(OPEN, bl), 2);
                 if (state.getValue(OPEN) != bl) {
-                    level.playSound(null, pos, bl ? SoundEvents.NETHER_BRICKS_STEP : SoundEvents.NETHER_BRICKS_STEP, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
+                    level.playSound(null, pos, SoundEvents.NETHER_BRICKS.stepSound().get(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
                     level.gameEvent(null, bl ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
                 }
             }

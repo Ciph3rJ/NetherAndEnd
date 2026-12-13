@@ -1,4 +1,4 @@
-package net.enderboy500.netherandend.util.component;
+package net.enderboy500.netherandend.event.component;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;

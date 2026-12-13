@@ -5,8 +5,8 @@ import net.enderboy500.netherandend.content.*;
 import net.enderboy500.netherandend.options.NetherAndEndOptions;
 import net.enderboy500.netherandend.resource.NetherAndEndResourceConditions;
 import net.enderboy500.netherandend.services.Services;
-import net.enderboy500.netherandend.util.dispenser.ShulkerPearlDispenseBehavior;
-import net.enderboy500.netherandend.util.dispenser.WitheredBoneMealDispenseBehavior;
+import net.enderboy500.netherandend.event.dispenser.ShulkerPearlDispenseBehavior;
+import net.enderboy500.netherandend.event.dispenser.WitheredBoneMealDispenseBehavior;
 import net.enderboy500.netherandend.world.FabricBiomeModifications;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -21,7 +21,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.stats.StatFormatter;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
@@ -45,6 +44,9 @@ public class NetherAndEndFabric implements ModInitializer {
         options.load();
 
         BlockEntityTypes.SHELF.addValidBlock(NetherAndEndBlocks.CHORUS_SHELF.block().get());
+
+        Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, Constants.id("kill_plants"), WitheredBoneMealDispenseBehavior.CODEC);
+        Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, Constants.id("shulker_bullet"), ShulkerPearlDispenseBehavior.CODEC);
 
         NetherAndEndCommon.init();
 
@@ -73,10 +75,6 @@ public class NetherAndEndFabric implements ModInitializer {
                 Component.translatable("resourcePack.netherandend.bare_bones_glowing_ores.name"), PackActivationType.NORMAL));
         FabricLoader.getInstance().getModContainer(Constants.MOD_ID).ifPresent(container -> ResourceLoader.registerBuiltinPack(Constants.id("legacy_chorus_blocks"), container,
                 Component.translatable("resourcePack.netherandend.legacy_chorus_blocks.name"), PackActivationType.NORMAL));
-
-        DispenserBlock.registerProjectileBehavior(NetherAndEndItems.DRAGON_CHARGE.get());
-        DispenserBlock.registerBehavior(NetherAndEndItems.SHULKER_PEARL.get(), new ShulkerPearlDispenseBehavior(NetherAndEndItems.SHULKER_PEARL.get()));
-        DispenserBlock.registerBehavior(NetherAndEndItems.WITHERED_BONE_MEAL.get(), new WitheredBoneMealDispenseBehavior(NetherAndEndItems.WITHERED_BONE_MEAL.get()));
 
         Constants.LOG.info("Finished Initializing Nether & End");
     }

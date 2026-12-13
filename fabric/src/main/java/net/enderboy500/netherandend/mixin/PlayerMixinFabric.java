@@ -1,9 +1,8 @@
 package net.enderboy500.netherandend.mixin;
 
-import net.enderboy500.netherandend.NetherAndEndCommon;
 import net.enderboy500.netherandend.NetherAndEndFabric;
 import net.enderboy500.netherandend.content.FabricMobEffects;
-import net.enderboy500.netherandend.util.enums.IconDesigns;
+import net.enderboy500.netherandend.event.enums.IconDesigns;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

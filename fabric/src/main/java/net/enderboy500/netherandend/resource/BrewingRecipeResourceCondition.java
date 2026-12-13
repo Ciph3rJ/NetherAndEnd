@@ -3,6 +3,7 @@ package net.enderboy500.netherandend.resource;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.Nullable;
 
@@ -16,7 +17,7 @@ public class BrewingRecipeResourceCondition implements ResourceCondition {
     }
 
     @Override
-    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+    public boolean test(HolderGetter.@Nullable Provider registryInfo) {
         return true;
     }
 }

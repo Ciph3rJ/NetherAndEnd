@@ -1,5 +1,6 @@
 package net.enderboy500.netherandend.item;
 
+import net.enderboy500.netherandend.NetherAndEndCommon;
 import net.enderboy500.netherandend.mixin.accessor.CoralBlockAccessor;
 import net.enderboy500.netherandend.mixin.accessor.CoralFanBlockAccessor;
 import net.enderboy500.netherandend.mixin.accessor.CoralPlantBlockAccessor;
@@ -27,7 +28,7 @@ import java.util.Random;
 public class WitheredBoneMealItem extends Item {
     private static final ThreadLocal<RandomSource> random = ThreadLocal.withInitial(RandomSource::create);
     public WitheredBoneMealItem(Properties properties) {
-        super(properties);
+        super(properties.dispensed(NetherAndEndCommon.WITHERED_BONE_MEAL));
     }
 
     @Override
@@ -35,7 +36,7 @@ public class WitheredBoneMealItem extends Item {
         ItemStack stack = useOnContext.getItemInHand();
         Level level = useOnContext.getLevel();
         BlockPos pos = useOnContext.getClickedPos();
-        BlockState state = level.getBlockState(pos);;
+        BlockState state = level.getBlockState(pos);
         if (tryUseOnGround(stack, level, pos, state, true)) {
             checkAndWither(stack, level, pos, state);
             return InteractionResult.SUCCESS;
@@ -131,7 +132,10 @@ public class WitheredBoneMealItem extends Item {
         if (block instanceof BambooSaplingBlock)   return replaceWith(level, stack, pos, Blocks.AIR);
         if (block instanceof GlowLichenBlock)      return replaceWith(level, stack, pos, Blocks.AIR);
         if (block instanceof VineBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
-        if (block instanceof BushBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
+        if (block instanceof BushBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof FireflyBushBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof SaplingBlock)            return replaceWith(level, stack, pos, Blocks.DEAD_BUSH);
+        if (block instanceof MangrovePropaguleBlock)            return replaceWith(level, stack, pos, Blocks.AIR);
         if (state.is(Blocks.SHORT_GRASS))            return replaceWith(level, stack, pos, Blocks.AIR);
         return false;
     }

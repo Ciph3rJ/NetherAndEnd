@@ -46,10 +46,10 @@ public class NeoForgePotions {
             () -> new Potion("strong_decay", new MobEffectInstance(MobEffects.WITHER, 900, 1)));
 
     public static final Holder<Potion> INSTANT_WARPING_POTION = POTIONS.register("instant_warping_potion",
-            () -> new Potion("instant_warping", new MobEffectInstance(NeoForgeMobEffects.INSTANT_WARPING, 100, 0)));
+            () -> new Potion("instant_warping", new MobEffectInstance(NeoForgeMobEffects.INSTANT_WARPING, 1)));
 
     public static final Holder<Potion> INSTANT_CURING_POTION = POTIONS.register("instant_curing_potion",
-            () -> new Potion("instant_curing", new MobEffectInstance(NeoForgeMobEffects.INSTANT_CURING, 100, 0)));
+            () -> new Potion("instant_curing", new MobEffectInstance(NeoForgeMobEffects.INSTANT_CURING, 1)));
 
     public static final Holder<Potion> ENDERSIGHT_POTION = POTIONS.register("endersight_potion",
             () -> new Potion("endersight", new MobEffectInstance(NeoForgeMobEffects.INVERTED_VISION, 4800, 0)));

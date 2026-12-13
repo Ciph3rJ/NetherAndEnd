@@ -6,7 +6,7 @@ import net.enderboy500.netherandend.services.Services;
 import net.enderboy500.netherandend.services.util.BlockWithItemRegistryHandle;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.function.ToIntFunction;
 
 public class NeoForgeBlocks {
-    public static final BlockWithItemRegistryHandle<Block> WARPED_CAKE = Services.REGISTRY.registerBlockWithItem("warped_cake", properties -> new WarpedCakeBlock(properties.forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED)));
+    public static final BlockWithItemRegistryHandle<Block> WARPED_CAKE = Services.REGISTRY.registerBlockWithItem("warped_cake", properties -> new WarpedCakeBlock(properties.forceSolidOn().strength(0.5F).sound(BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED)));
 
     public static final BlockWithItemRegistryHandle<Block> WARPED_CANDLE_CAKE = Services.REGISTRY.registerBlockWithItem("warped_candle_cake", properties -> new WarpedCandleCakeBlock(Blocks.CANDLE, properties.lightLevel(litBlockEmission(3))));
     public static final BlockWithItemRegistryHandle<Block> WARPED_WHITE_CANDLE_CAKE = Services.REGISTRY.registerBlockWithItem("white_warped_candle_cake", properties -> new WarpedCandleCakeBlock(Blocks.DYED_CANDLE.white(), properties.lightLevel(litBlockEmission(3))));

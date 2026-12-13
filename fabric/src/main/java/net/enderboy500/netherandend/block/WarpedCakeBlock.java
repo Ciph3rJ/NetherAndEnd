@@ -15,9 +15,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -33,7 +35,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.ModTags;
-import vectorwing.farmersdelight.common.utility.ItemUtils;
 
 public class WarpedCakeBlock extends Block {
     public static final int MAX_BITES = 6;
@@ -89,8 +90,9 @@ public class WarpedCakeBlock extends Block {
                 if (state.getBlock() instanceof WarpedCakeBlock || state.getBlock() instanceof WarpedCandleCakeBlock) {
                     level.setBlock(pos, Blocks.CAKE.getStateDefinition().any().setValue(BITES, 1), 3);
                     Block.dropResources(state, level, pos);
-                    ItemUtils.spawnItemEntity(level, new ItemStack(NEFDRFCompat.WARPED_CAKE_SLICE), pos.getX(), (double)pos.getY() + 0.2, (double)pos.getZ() + (double)0.5F, -0.05, 0.0F, 0.0F);
-                    level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+                    ItemEntity itemEntity = new ItemEntity(level, pos.getX(), pos.getY() + 0.2, (double)pos.getZ() + 0.5F, new ItemStack(NEFDRFCompat.WARPED_CAKE_SLICE, 7));
+                    level.addFreshEntity(itemEntity);
+                    level.playSound(null, pos, SoundEvents.WOOL.breakSound().get(), SoundSource.PLAYERS, 0.8F, 0.8F);
                 } else if (block == FabricBlocks.WARPED_CAKE.block().get()) {
                     int bites = state.getValue(BITES);
                     if (bites < 6) {
@@ -98,9 +100,9 @@ public class WarpedCakeBlock extends Block {
                     } else {
                         level.removeBlock(pos, false);
                     }
-
-                    ItemUtils.spawnItemEntity(level, new ItemStack(ModItems.CAKE_SLICE.get()), (double)pos.getX() + (double)bites * 0.1, (double)pos.getY() + 0.2, (double)pos.getZ() + (double)0.5F, -0.05, (double)0.0F, (double)0.0F);
-                    level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+                    ItemEntity itemEntity = new ItemEntity(level, pos.getX() + bites * 0.1, pos.getY() + 0.2, (double)pos.getZ() + 0.5F, new ItemStack(ModItems.CAKE_SLICE.get(), 7));
+                    level.addFreshEntity(itemEntity);
+                    level.playSound(null, pos, SoundEvents.WOOL.breakSound().get(), SoundSource.PLAYERS, 0.8F, 0.8F);
                 }
                 return InteractionResult.SUCCESS;
             }

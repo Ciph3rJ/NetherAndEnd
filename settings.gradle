@@ -21,7 +21,7 @@ plugins {
 }
 
 // This should match the folder name of the project, or else IDEA may complain (see https://youtrack.jetbrains.com/issue/IDEA-317606)
-rootProject.name = 'NetherAndEnd-MultiLoader-Template-26.3'
+rootProject.name = 'NetherAndEnd-MultiLoader-Template-26.4'
 includeBuild('build-logic')
 include('common')
 include('fabric')

@@ -40,10 +40,10 @@ public class FabricPotions {
     public static final Holder<Potion> STRONG_DECAY_POTION = register("strong_decay_potion",  new Potion("long_decay", new MobEffectInstance(MobEffects.WITHER, 900, 1)));
 
     public static final Holder<Potion> INSTANT_WARPING_POTION = register("instant_warping_potion",
-            new Potion("instant_warping", new MobEffectInstance(FabricMobEffects.INSTANT_WARPING, 100, 0)));
+            new Potion("instant_warping", new MobEffectInstance(FabricMobEffects.INSTANT_WARPING, 1)));
 
     public static final Holder<Potion> INSTANT_CURING_POTION = register("instant_curing_potion",
-            new Potion("instant_curing", new MobEffectInstance(FabricMobEffects.INSTANT_CURING, 100, 0)));
+            new Potion("instant_curing", new MobEffectInstance(FabricMobEffects.INSTANT_CURING, 1)));
 
     public static final Holder<Potion> ENDERSIGHT_POTION = register("endersight_potion", new Potion("endersight", new MobEffectInstance(FabricMobEffects.INVERTED_VISION, 4800, 0)));
 

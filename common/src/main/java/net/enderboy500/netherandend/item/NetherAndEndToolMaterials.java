@@ -1,6 +1,6 @@
 package net.enderboy500.netherandend.item;
 
-import net.enderboy500.netherandend.util.NetherAndEndTags;
+import net.enderboy500.netherandend.event.NetherAndEndTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ToolMaterial;
 

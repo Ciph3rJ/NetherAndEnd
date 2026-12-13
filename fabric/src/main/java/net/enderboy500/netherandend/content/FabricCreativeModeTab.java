@@ -1,7 +1,7 @@
 package net.enderboy500.netherandend.content;
 
 import net.enderboy500.netherandend.Constants;
-import net.enderboy500.netherandend.compat.NEFDRFCompat;
+//import net.enderboy500.netherandend.compat.NEFDRFCompat;
 import net.enderboy500.netherandend.services.Services;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,7 +36,7 @@ public class FabricCreativeModeTab {
                         entries.accept(NetherAndEndBlocks.WARPED_WART.blockItem().get());
                         entries.accept(NetherAndEndItems.WARPED_STEW.get());
                         entries.accept(FabricBlocks.WARPED_CAKE.blockItem().get());
-                        if (Services.PLATFORM.isModLoaded("farmersdelight")) entries.accept(NEFDRFCompat.WARPED_CAKE_SLICE);
+//                        if (Services.PLATFORM.isModLoaded("farmersdelight")) entries.accept(NEFDRFCompat.WARPED_CAKE_SLICE);
                         entries.accept(NetherAndEndItems.CRIMSON_PIE.get());
                         entries.accept(NetherAndEndItems.CRIMSON_STEW.get());
                         entries.accept(NetherAndEndItems.HOGLIN_SKIN.get());

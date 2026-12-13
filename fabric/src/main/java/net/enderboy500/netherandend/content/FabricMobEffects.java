@@ -14,7 +14,7 @@ public class FabricMobEffects {
     public static final Holder<MobEffect> INSTANT_WARPING = register("instant_warping", new InstantWarpingEffect(MobEffectCategory.NEUTRAL, 9520781));
     public static final Holder<MobEffect> INSTANT_CURING = register("instant_curing", new InstantCuringEffect(MobEffectCategory.NEUTRAL, 3532652));
     public static final Holder<MobEffect> INVERTED_VISION = register("inverted_vision", new ParticleEffect(MobEffectCategory.HARMFUL, 0x654448, NetherAndEndFabric.INVERTED_EYE));
-    public static final Holder<MobEffect> PERDURANS = register("perdurans", new ParticleEffect(MobEffectCategory.NEUTRAL, 0x3c552a, NetherAndEndFabric.PERDANUS));
+    public static final Holder<MobEffect> PERDURANS = register("perdurans", new ParticleEffect(MobEffectCategory.BENEFICIAL, 0x3c552a, NetherAndEndFabric.PERDANUS));
     public static final Holder<MobEffect> STERBEN = register("sterben", new SterbenEffect(NetherAndEndFabric.STERBEN));
 
     private static Holder<MobEffect> register(String id, MobEffect effect) {

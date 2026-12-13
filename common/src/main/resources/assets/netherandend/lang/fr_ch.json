@@ -8,6 +8,7 @@
   "item.netherandend.chorus_pie": "Tarte à le Chorus",
   "item.netherandend.warped_stew": "Soupe Biscornu",
   "item.netherandend.warped_cake_slice": "Part de Gâteau Biscornu",
+  "item.netherandend.crimson_stew": "Soupe Cramoisi",
   "item.netherandend.crimson_pie": "Tarte Cramoisi",
   "item.netherandend.hoglin_skin": "Peau de Hoglin",
   "item.netherandend.hoglin_bundle": "Sac Hoglin",
@@ -145,6 +146,8 @@
   "effect.netherandend.instant_warping": "Déformation Instantané",
   "effect.netherandend.instant_curing": "Guérison Instantané",
   "effect.netherandend.inverted_vision": "Vision Inversée",
+  "effect.netherandend.perdurans": "Pérenne",
+  "effect.netherandend.sterben": "Mourir",
 
   "advancement.netherandend.nether_and_end.title": "Nether et End",
   "advancement.netherandend.double_wart.title": "Double Verrues",
@@ -180,6 +183,14 @@
 
   "tooltip.netherandend.explanation.instructions": "§6Appuyez sur §e[Shift]§6 pour plus d’informations.",
   "tooltip.netherandend.explanation.shulker_falchion": "Après avoir attaqué une foule, appuyez sur le bouton droit de la souris §eRight-click§7 pour lancer une balle de shulker qui s’accrochera à eux.",
+
+  "options.netherandend.customize.title": "Personnalisation de Nether et End",
+  "options.netherandend.customize": "Personnalisation de Nether et End",
+  "options.netherandend.customize.narration": "Personnalisation de Nether et End",
+  "options.netherandend.icon_designs": "Modèles d’icônes",
+  "option.netherandend.icon_designs.none": "Aucun",
+  "option.netherandend.icon_designs.warped": "Biscornu",
+  "option.netherandend.icon_designs.crimson": "Cramoisi",
 
   "resourcePack.netherandend.glowing_ores.name": "Nether et End Minerais Luminescente",
   "resourcePack.netherandend.ore_borders.name": "Nether et End Minerais Frontières",

@@ -22,7 +22,7 @@ public class SterbenEffect extends ParticleEffect {
     ParticleOptions particleOptions;
 
     public SterbenEffect(ParticleOptions particleOptions) {
-        super(MobEffectCategory.NEUTRAL, 0xbe504d, particleOptions);
+        super(MobEffectCategory.HARMFUL, 0xbe504d, particleOptions);
         this.particleOptions = particleOptions;
     }
 

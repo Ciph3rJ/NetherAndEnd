@@ -1,4 +1,4 @@
-package net.enderboy500.netherandend.util.enums;
+package net.enderboy500.netherandend.event.enums;
 
 import com.mojang.serialization.Codec;
 import net.enderboy500.netherandend.Constants;

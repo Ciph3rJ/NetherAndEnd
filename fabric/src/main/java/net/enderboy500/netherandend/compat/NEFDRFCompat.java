@@ -1,8 +1,8 @@
 package net.enderboy500.netherandend.compat;
 
 import net.enderboy500.netherandend.Constants;
-import net.enderboy500.netherandend.util.component.NetherAndEndConsumableComponents;
-import net.enderboy500.netherandend.util.component.NetherAndEndFoodComponents;
+import net.enderboy500.netherandend.event.component.NetherAndEndConsumableComponents;
+import net.enderboy500.netherandend.event.component.NetherAndEndFoodComponents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

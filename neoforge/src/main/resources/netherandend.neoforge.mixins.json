@@ -7,9 +7,7 @@
   "client": [
     "AbstractPiglinMixin",
     "GameRendererMixin",
-    "HoglinMixin",
-    "PlayerMixinNeoForge",
-    "client.SkinCustomizationScreenMixin"
+    "HoglinMixin"
   ],
   "server": [],
   "injectors": {

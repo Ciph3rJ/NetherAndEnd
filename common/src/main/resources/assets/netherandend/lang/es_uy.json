@@ -8,6 +8,7 @@
   "item.netherandend.chorus_pie": "Torta de Chorus",
   "item.netherandend.warped_stew": "Guiso Distorsionado",
   "item.netherandend.warped_cake_slice": "Porción de Torta Distorsionado",
+  "item.netherandend.crimson_stew": "Guiso Carmesí",
   "item.netherandend.crimson_pie": "Torta Carmesí",
   "item.netherandend.hoglin_skin": "Piel de Hoglin",
   "item.netherandend.hoglin_bundle": "Bolsa Hoglin",
@@ -145,6 +146,8 @@
   "effect.netherandend.instant_warping": "Deformación Instantáneo",
   "effect.netherandend.instant_curing": "Curado Instantáneo",
   "effect.netherandend.inverted_vision": "Visión Invertida",
+  "effect.netherandend.perdurans": "Duradero",
+  "effect.netherandend.sterben": "Morir",
 
   "advancement.netherandend.nether_and_end.title": "Nether & End",
   "advancement.netherandend.double_wart.title": "Verruga Doble",
@@ -180,6 +183,14 @@
 
   "tooltip.netherandend.explanation.instructions": "§6Mantenga pulsada la tecla §e[Shift]§6 para obtener más información.",
   "tooltip.netherandend.explanation.shulker_falchion": "Después de atacar a un mob, presiona §eRight-click§7 para lanzar una bala shulker que se adhiere a ellos.",
+
+  "options.netherandend.customize.title": "Personalización de Nether y End",
+  "options.netherandend.customize": "Personalización de Nether y End",
+  "options.netherandend.customize.narration": "Personalización de Nether y End",
+  "options.netherandend.icon_designs": "Diseños de íconos",
+  "option.netherandend.icon_designs.none": "Ninguno",
+  "option.netherandend.icon_designs.warped": "Distorsionado",
+  "option.netherandend.icon_designs.crimson": "Carmesí",
 
   "resourcePack.netherandend.glowing_ores.name": "Nether & End Mena Luminoso",
   "resourcePack.netherandend.ore_borders.name": "Nether & End Mena Fronteras",

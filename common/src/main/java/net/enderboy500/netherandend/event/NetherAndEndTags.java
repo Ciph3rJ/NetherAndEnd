@@ -1,8 +1,7 @@
-package net.enderboy500.netherandend.util;
+package net.enderboy500.netherandend.event;
 
 import net.enderboy500.netherandend.Constants;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;

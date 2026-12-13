@@ -1,12 +1,13 @@
 package net.enderboy500.netherandend.content;
 
+import net.enderboy500.netherandend.NetherAndEndCommon;
 import net.enderboy500.netherandend.item.ShulkerFalchionItem;
 import net.enderboy500.netherandend.item.WitheredBoneMealItem;
 import net.enderboy500.netherandend.projectile.DragonChargeItem;
 import net.enderboy500.netherandend.services.Services;
 import net.enderboy500.netherandend.services.util.RegistryHandle;
-import net.enderboy500.netherandend.util.component.NetherAndEndConsumableComponents;
-import net.enderboy500.netherandend.util.component.NetherAndEndFoodComponents;
+import net.enderboy500.netherandend.event.component.NetherAndEndConsumableComponents;
+import net.enderboy500.netherandend.event.component.NetherAndEndFoodComponents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.Item;
@@ -15,7 +16,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.BundleContents;
 
 public class NetherAndEndItems {
-    public static final RegistryHandle<Item> SHULKER_PEARL = Services.REGISTRY.registerItem("shulker_pearl", properties -> new Item(properties.food(NetherAndEndFoodComponents.SHULKER_PEARL, NetherAndEndConsumableComponents.SHULKER_PEARL).stacksTo(16)));
+    public static final RegistryHandle<Item> SHULKER_PEARL = Services.REGISTRY.registerItem("shulker_pearl", properties -> new Item(properties.dispensed(NetherAndEndCommon.SHULKER_SHELL).food(NetherAndEndFoodComponents.SHULKER_PEARL, NetherAndEndConsumableComponents.SHULKER_PEARL).stacksTo(16)));
     public static final RegistryHandle<Item> HARDENED_SHULKER_PEARL = Services.REGISTRY.registerItem("hardened_shulker_pearl", properties -> new Item(properties.food(NetherAndEndFoodComponents.HARDENED_SHULKER_PEARL, NetherAndEndConsumableComponents.HARDENED_SHULKER_PEARL).stacksTo(16)));
     public static final RegistryHandle<Item> CHORUS_PIE = Services.REGISTRY.registerItem("chorus_pie", properties -> new Item(properties.food(NetherAndEndFoodComponents.CHORUS_PIE)));
     public static final RegistryHandle<Item> CHORUS_SOUP = Services.REGISTRY.registerItem("chorus_soup", properties -> new Item(properties.food(NetherAndEndFoodComponents.CHORUS_SOUP).stacksTo(1).usingConvertsTo(Items.BOWL)));

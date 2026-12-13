@@ -2,7 +2,7 @@ package net.enderboy500.netherandend.data.provider;
 
 import net.enderboy500.netherandend.content.NeoForgeBlocks;
 import net.enderboy500.netherandend.content.NetherAndEndBlocks;
-import net.enderboy500.netherandend.util.NetherAndEndTags;
+import net.enderboy500.netherandend.event.NetherAndEndTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;

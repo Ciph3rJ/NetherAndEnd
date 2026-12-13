@@ -8,6 +8,7 @@
   "item.netherandend.chorus_pie": "Choruskuachn",
   "item.netherandend.warped_stew": "Wirrsuppe",
   "item.netherandend.warped_cake_slice": "Wirrkuchnstück",
+  "item.netherandend.crimson_stew": "Karmesinsuppe",
   "item.netherandend.crimson_pie": "Karmesinkuachn",
   "item.netherandend.hoglin_skin": "Hoglin-Haut",
   "item.netherandend.hoglin_bundle": "Hoglin-Sackerl",
@@ -145,6 +146,8 @@
   "effect.netherandend.instant_warping": "Sofortiges Springen",
   "effect.netherandend.instant_curing": "Sofortige Härtung",
   "effect.netherandend.inverted_vision": "Umgekehrte Vision",
+  "effect.netherandend.perdurans": "Dauerhaft",
+  "effect.netherandend.sterben": "Sterben",
 
   "advancement.netherandend.nether_and_end.title": "Nether und End",
   "advancement.netherandend.double_wart.title": "Doppel Woazn",
@@ -180,6 +183,14 @@
 
   "tooltip.netherandend.explanation.instructions": "§6Halten Sie §e[Umschalt]§6 gedrückt, um weitere Informationen zu erhalten.",
   "tooltip.netherandend.explanation.shulker_falchion": "Nach dem Angriff auf eine Horde, klicken Sie mit der §eRight-click§7, um eine Shulker-Munition abzufeuern, die sich an ihnen festklammert.",
+
+  "options.netherandend.customize.title": "Upassung der Nether und End",
+  "options.netherandend.customize": "Upassung der Nether und End",
+  "options.netherandend.customize.narration": "Upassung der Nether und End",
+  "options.netherandend.icon_designs": "Symbolentwürfe",
+  "option.netherandend.icon_designs.none": "Keiner",
+  "option.netherandend.icon_designs.warped": "Wirr",
+  "option.netherandend.icon_designs.crimson": "Karmesin",
 
   "resourcePack.netherandend.glowing_ores.name": "Nether und End Leicht-Erz",
   "resourcePack.netherandend.ore_borders.name": "Nether und End Erz Grenzen",
